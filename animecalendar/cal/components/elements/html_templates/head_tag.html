@@ -1,0 +1,5 @@
+<head>
+    {% component_css_dependencies %}
+    {% slot "default" %}{{ content|default:""|safe }}{% endslot %}
+    {% component_js_dependencies %}
+</head>

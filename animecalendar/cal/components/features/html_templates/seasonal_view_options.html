@@ -1,0 +1,21 @@
+{% component "div_tag" css_class="form-group" %}
+    {% component "label_tag" for_attr="year" %}{% get_string 'label_year' %}{% endcomponent %}
+    {% component "select_tag" name="year" id="year" css_class="form-select" %}
+        {% for year in years %}
+            {% if year == current_year %}
+                {% component "option_tag" value=year selected=True %}{{ year }}{% endcomponent %}
+            {% else %}
+                {% component "option_tag" value=year %}{{ year }}{% endcomponent %}
+            {% endif %}
+        {% endfor %}
+    {% endcomponent %}
+{% endcomponent %}
+{% component "div_tag" css_class="form-group" %}
+    {% component "label_tag" for_attr="season" %}{% get_string 'label_season' %}{% endcomponent %}
+    {% component "select_tag" name="season" id="season" css_class="form-select" %}
+        {% component "option_tag" value="winter" selected=is_winter %}{% get_string 'season_winter' %}{% endcomponent %}
+        {% component "option_tag" value="spring" selected=is_spring %}{% get_string 'season_spring' %}{% endcomponent %}
+        {% component "option_tag" value="summer" selected=is_summer %}{% get_string 'season_summer' %}{% endcomponent %}
+        {% component "option_tag" value="fall" selected=is_fall %}{% get_string 'season_fall' %}{% endcomponent %}
+    {% endcomponent %}
+{% endcomponent %}

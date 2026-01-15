@@ -1,0 +1,10 @@
+{% load component_tags %}
+{% if message_list %}
+    {% component "div_tag" css_class="messages" %}
+        {% for message in message_list %}
+            {% component "div_tag" css_class="message "|add:message.tags %}
+                {{ message }}
+            {% endcomponent %}
+        {% endfor %}
+    {% endcomponent %}
+{% endif %}

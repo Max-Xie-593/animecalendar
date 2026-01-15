@@ -1,0 +1,93 @@
+<strings>
+    <!-- Navigation -->
+    <string id="nav_app_title_default">Weekly TV Schedule</string>
+    <string id="nav_hi_prefix">Hi, </string>
+    <string id="nav_logout">Logout</string>
+    <string id="nav_my_list">My List</string>
+    <string id="nav_my_calendar">My Calendar</string>
+    <string id="nav_seasonal_list">Seasonal List</string>
+    <string id="nav_seasonal_calendar">Seasonal Calendar</string>
+    <string id="nav_login_mal">Login with MyAnimeList</string>
+    <string id="nav_vertical_view">Vertical View</string>
+    <string id="nav_horizontal_view">Horizontal View</string>
+    <string id="nav_list_view">List View</string>
+    <string id="nav_view_settings">View Settings</string>
+
+    <!-- Landing Page -->
+    <string id="landing_head_title">AnimeCalendar - Track Your Shows</string>
+    <string id="landing_logo">AnimeCalendar</string>
+    <string id="landing_tagline">Your personal anime schedule, simplified.</string>
+    <string id="landing_card_seasonal_title">Browse Season</string>
+    <string id="landing_card_seasonal_desc">View the current season's anime schedule. No login required.</string>
+    <string id="landing_card_seasonal_btn">View Schedule →</string>
+    <string id="landing_card_user_title">My Calendar</string>
+    <string id="landing_card_user_welcome_prefix">Welcome back, </string>
+    <string id="landing_card_user_welcome_suffix">! View your personalized weekly schedule.</string>
+    <string id="landing_card_user_btn">Go to Calendar →</string>
+    <string id="landing_card_login_desc">Login with MyAnimeList to see your personalized weekly schedule.</string>
+    <string id="landing_card_login_btn">Login with MAL →</string>
+    <string id="landing_footer_powered_by">Powered by </string>
+    <string id="landing_footer_api"> API</string>
+
+    <!-- Settings Modal -->
+    <string id="settings_title">View Settings</string>
+    <string id="settings_btn_cancel">Cancel</string>
+    <string id="settings_btn_apply">Apply</string>
+    <string id="settings_label_status">List Status</string>
+    <string id="settings_status_watching">Currently Watching</string>
+    <string id="settings_status_plan">Plan to Watch</string>
+
+    <!-- Calendar Titles -->
+    <string id="title_weekly_calendar">TV Calendar</string>
+    <string id="title_horizontal_calendar">Horizontal TV Calendar</string>
+    <string id="title_weekly_schedule">TV Show Schedule</string>
+    <string id="title_nav_weekly_calendar">Weekly Calendar</string>
+    <string id="title_nav_horizontal_calendar">Horizontal Calendar</string>
+    <string id="title_user_schedule_prefix">Schedule for </string>
+    <string id="title_user_calendar_prefix">Calendar for </string>
+    <string id="title_user_horizontal_prefix">Horizontal Calendar for </string>
+
+    <!-- Messages -->
+    <string id="msg_list_empty_title">Your list is empty!</string>
+    <string id="msg_list_empty_body_1">We couldn't find any shows in your </string>
+    <string id="msg_list_empty_body_2"> list.</string>
+    <string id="msg_list_empty_body_3">Please update your </string>
+    <string id="msg_list_empty_body_4">to see shows here.</string>
+    <string id="msg_no_shows_scheduled">No shows scheduled.</string>
+    <string id="msg_login_success">Successfully logged in as </string>
+    <string id="msg_logout_success">You have been logged out.</string>
+    <string id="msg_login_required">You must be logged in to view this page.</string>
+    <string id="msg_access_denied">You can only view your own content.</string>
+
+    <!-- Labels & Values -->
+    <string id="label_rating">Rating: </string>
+    <string id="value_tbd">TBD</string>
+    
+    <!-- Seasonal Options -->
+    <string id="label_year">Year</string>
+    <string id="label_season">Season</string>
+    <string id="season_winter">Winter</string>
+    <string id="season_spring">Spring</string>
+    <string id="season_summer">Summer</string>
+    <string id="season_fall">Fall</string>
+
+    <!-- Days of the Week -->
+    <string id="day_monday">Monday</string>
+    <string id="day_tuesday">Tuesday</string>
+    <string id="day_wednesday">Wednesday</string>
+    <string id="day_thursday">Thursday</string>
+    <string id="day_friday">Friday</string>
+    <string id="day_saturday">Saturday</string>
+    <string id="day_sunday">Sunday</string>
+
+    <!-- Additional Labels -->
+    <string id="label_download_image">Download Image</string>
+    <string id="btn_read_more">Read more</string>
+    <string id="link_mal">MyAnimeList</string>
+
+    <!-- Detailed Messages -->
+    <string id="err_login_failed_token">Login failed: Error during token exchange. </string>
+    <string id="err_login_failed_unexpected">Login failed: An unexpected error occurred. </string>
+    <string id="msg_hi_suffix">!</string>
+    <string id="title_fallback">Anime View</string>
+</strings>

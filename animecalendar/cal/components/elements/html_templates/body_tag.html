@@ -1,0 +1,4 @@
+<body {% if css_class %} class="{{ css_class }}" {% endif %}{% if id %} id="{{ id }}" {% endif %}{% if style %}
+    style="{{ style }}" {% endif %}>
+    {% slot "default" %}{{ content|default:""|safe }}{% endslot %}
+</body>

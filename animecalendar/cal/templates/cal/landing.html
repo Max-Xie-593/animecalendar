@@ -1,0 +1,81 @@
+{% load static %}
+{% load sass_tags %}
+{% load component_tags %}
+<!DOCTYPE html>
+{% component "html_tag" lang="en" %}
+
+    {% component "head_tag" %}
+        {% component "meta_tag" attrs="{'charset': 'UTF-8', 'name': 'viewport','content':'width=device-width,initial-scale=1.0'}" / %}
+        {% component "title_tag" %}{% get_string 'landing_head_title' %}{% endcomponent %}
+        {% component "link_tag" attrs={'rel': 'stylesheet', 'href': "{% sass_src 'cal/scss/style.scss' %}", 'type': 'text/css'} / %}
+        {% component "link_tag" attrs={'rel': 'icon', 'type': 'image/png', 'href': "{% static 'cal/images/favicon.png' %}"} / %}
+        {% component "link_tag" attrs={'href': 'https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap','rel': 'stylesheet'} / %}
+    {% endcomponent %}
+
+    {% component "body_tag" css_class="landing-body season-{{ current_season|default:'winter' }}" %}
+        {% component "div_tag" css_class="landing-container" %}
+            {% component "header_tag" css_class="landing-header" %}
+                {% component "h1_tag" css_class="landing-logo" %}{% get_string 'landing_logo' %}{% endcomponent %}
+                {% component "para_tag" css_class="landing-tagline" %}{% get_string 'landing_tagline' %}{% endcomponent %}
+            {% endcomponent %}
+
+            {% component "main_tag" css_class="landing-choices" %}
+                {% url 'cal:weekly_calendar' as seasonal_url %}
+                {% get_string 'landing_card_seasonal_title' as seasonal_title %}
+                {% get_string 'landing_card_seasonal_desc' as seasonal_desc %}
+                {% get_string 'landing_card_seasonal_btn' as seasonal_btn %}
+                {% component "landing_button"
+                    href=seasonal_url|add:"?view=seasonal"
+                    css_class="landing-card seasonal-card"
+                    icon_class="card-icon"
+                    btn_class="btn-text"
+                    icon="📺"
+                    title=seasonal_title
+                    description=seasonal_desc
+                    btn_text=seasonal_btn
+                / %}
+
+                {% if user_is_authenticated %}
+                    {% url 'cal:user_calendar' username=current_username as personal_url %}
+                    {% get_string 'landing_card_user_title' as user_title %}
+                    {% get_string 'landing_card_user_welcome_prefix' as welcome_prefix %}
+                    {% get_string 'landing_card_user_welcome_suffix' as welcome_suffix %}
+                    {% get_string 'landing_card_user_btn' as user_btn %}
+                    {% component "landing_button"
+                        href=personal_url
+                        css_class="landing-card personal-card"
+                        icon_class="card-icon"
+                        btn_class="btn-text"
+                        icon="📅"
+                        title=user_title
+                        description=welcome_prefix|add:current_username|add:welcome_suffix
+                        btn_text=user_btn
+                    / %}
+                {% else %}
+                    {% url 'cal:mal_login' as personal_url %}
+                    {% get_string 'landing_card_user_title' as login_title %}
+                    {% get_string 'landing_card_login_desc' as login_desc %}
+                    {% get_string 'landing_card_login_btn' as login_btn %}
+                    {% component "landing_button"
+                        href=personal_url
+                        css_class="landing-card personal-card"
+                        icon_class="card-icon"
+                        btn_class="btn-text"
+                        icon="📅"
+                        title=login_title
+                        description=login_desc
+                        btn_text=login_btn
+                    / %}
+                {% endif %}
+            {% endcomponent %}
+
+            {% component "footer_tag" css_class="landing-footer" %}
+                {% component "para_tag" %}
+                {% get_string 'landing_footer_powered_by' %}
+                {% component "a_tag" href="https://myanimelist.net" target="_blank" %} {% get_string 'link_mal' %} {% endcomponent %}
+                {% get_string 'landing_footer_api' %}
+                {% endcomponent %}
+            {% endcomponent %}
+        {% endcomponent %}
+    {% endcomponent %}
+{% endcomponent %}

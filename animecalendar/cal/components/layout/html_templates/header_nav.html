@@ -1,0 +1,51 @@
+{% load component_tags %}
+{% load static %}
+
+{% component "div_tag" css_class="header-nav" %}   
+    {% component "h1_tag" %}
+        {% component "a_tag" href="{% url 'cal:landing_page' %}" css_class="calendar-title-link" %}
+            {% get_string 'nav_app_title_default' as default_title %}
+            {{ schedule_title|default:default_title }}
+        {% endcomponent %}
+    {% endcomponent %}
+    {% component "div_tag" css_class="nav-links" %}
+        {% if user_is_authenticated %}
+            {% component "span_tag" css_class="user-greeting" %}{% get_string 'nav_hi_prefix' %}{{ current_username }}{% endcomponent %}
+            {% component "a_tag" href="{% url 'cal:mal_logout' %}?next={% url 'cal:'|add:current_view_name %}" css_class="nav-link" %}{% get_string 'nav_logout' %}{% endcomponent %}
+            {% if is_seasonal %}
+                {% if current_view_name == "weekly_schedule" %}
+                    {% component "a_tag" href="{% url 'cal:user_schedule' username=current_username %}" css_class="nav-link" %}{% get_string 'nav_my_list' %}{% endcomponent %}
+                {% else %}
+                    {% component "a_tag" href="{% url 'cal:user_calendar' username=current_username %}" css_class="nav-link" %}{% get_string 'nav_my_calendar' %}{% endcomponent %}
+                {% endif %}
+            {% else %}
+                {% if current_view_name == "weekly_schedule" %}
+                    {% component "a_tag" href="{% url 'cal:weekly_schedule' %}?view=seasonal" css_class="nav-link" %}{% get_string 'nav_seasonal_list' %}{% endcomponent %}
+                {% else %}
+                    {% component "a_tag" href="{% url 'cal:weekly_calendar' %}?view=seasonal" css_class="nav-link" %}{% get_string 'nav_seasonal_calendar' %}{% endcomponent %}
+                {% endif %}
+            {% endif %}
+        {% else %}
+            {% component "a_tag" href="{% url 'cal:mal_login' %}?next={% url 'cal:'|add:current_view_name %}" css_class="nav-link" %}{% get_string 'nav_login_mal' %}{% endcomponent %}
+        {% endif %}
+
+        {% if is_seasonal %}
+            {% component "a_tag" href="{% url 'cal:weekly_calendar' %}?view=seasonal" css_class="nav-link" %}{% get_string 'nav_vertical_view' %}{% endcomponent %}
+            {% component "a_tag" href="{% url 'cal:horizontal_calendar' %}?view=seasonal" css_class="nav-link" %}{% get_string 'nav_horizontal_view' %}{% endcomponent %}
+            {% component "a_tag" href="{% url 'cal:weekly_schedule' %}?view=seasonal" css_class="nav-link" %}{% get_string 'nav_list_view' %}{% endcomponent %}
+        {% elif user_is_authenticated %}
+            {% component "a_tag" href="{% url 'cal:user_calendar' username=current_username %}" css_class="nav-link" %}{% get_string 'nav_vertical_view' %}{% endcomponent %}
+            {% component "a_tag" href="{% url 'cal:horizontal_user_calendar' username=current_username %}" css_class="nav-link" %}{% get_string 'nav_horizontal_view' %}{% endcomponent %}
+            {% component "a_tag" href="{% url 'cal:user_schedule' username=current_username %}" css_class="nav-link" %}{% get_string 'nav_list_view' %}{% endcomponent %}
+        {% else %}
+            {% component "a_tag" href="{% url 'cal:weekly_calendar' %}" css_class="nav-link" %}{% get_string 'nav_vertical_view' %}{% endcomponent %}
+            {% component "a_tag" href="{% url 'cal:horizontal_calendar' %}" css_class="nav-link" %}{% get_string 'nav_horizontal_view' %}{% endcomponent %}
+            {% component "a_tag" href="{% url 'cal:weekly_schedule' %}" css_class="nav-link" %}{% get_string 'nav_list_view' %}{% endcomponent %}
+        {% endif %}
+
+        {% component "button_tag" onclick="openSettingsModal()" css_class="nav-link nav-link-btn" %}
+            {% get_string 'nav_view_settings' %}
+        {% endcomponent %}
+        {% component "download_image_button" / %}
+    {% endcomponent %}
+{% endcomponent %}

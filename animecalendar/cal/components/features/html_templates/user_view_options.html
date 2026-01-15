@@ -1,0 +1,7 @@
+{% component "div_tag" css_class="form-group" %}
+    {% component "label_tag" for_attr="status" %}{% get_string 'settings_label_status' %}{% endcomponent %}
+    {% component "select_tag" name="status" id="status" css_class="form-select" %}
+        {% component "option_tag" value="watching" selected=is_watching %}{% get_string 'settings_status_watching' %}{% endcomponent %}
+        {% component "option_tag" value="plan_to_watch" selected=is_plan_to_watch %}{% get_string 'settings_status_plan' %}{% endcomponent %}
+    {% endcomponent %}
+{% endcomponent %}

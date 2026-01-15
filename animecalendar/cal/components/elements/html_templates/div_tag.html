@@ -1,0 +1,5 @@
+<div class="{{ css_class }}" {% if style %} style="{{ style }}" {% endif %}{% if id %} id="{{ id }}"{% endif %}>
+    {% slot "default" %}
+    {{ content|default:"" }}
+    {% endslot %}
+</div>

@@ -1,0 +1,61 @@
+﻿{% load static %}
+{% load sass_tags %}
+{% load component_tags %}
+<!DOCTYPE html>
+{% component "html_tag" lang="en" %}
+
+    {% component "head_tag" %}
+        {% component "meta_tag" attrs="{'charset': 'UTF-8', 'name': 'viewport','content':'width=device-width,initial-scale=1.0'}" / %}
+        {% component "title_tag" %}{% get_string 'title_weekly_schedule' %}{% endcomponent %}
+        {% component "link_tag" attrs={'rel': 'stylesheet', 'href': "{% sass_src 'cal/scss/style.scss' %}", 'type': 'text/css'} / %}
+        {% component "link_tag" attrs={'rel': 'icon', 'type': 'image/png', 'href': "{% static 'cal/images/favicon.png' %}"} / %}
+        {% component "link_tag" attrs={'href': 'https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap','rel': 'stylesheet'} / %}
+        {% component "script_tag" attrs={'src': 'https://cdnjs.cloudflare.com/ajax/libs/html-to-image/1.11.11/html-to-image.min.js'} / %}
+    {% endcomponent %}
+
+    {% component "body_tag" css_class="season-{{ current_season|default:'winter' }}" %}
+        {% component "div_tag" css_class="container" %}
+            {% component "messages_display" message_list=messages / %}
+            {% component "header_nav" 
+                schedule_title=schedule_title 
+                user_is_authenticated=user_is_authenticated 
+                current_username=current_username 
+                is_seasonal=is_seasonal 
+                current_view_name="weekly_schedule" 
+            / %}
+
+            {% if no_shows %}
+                {% component "no_shows_message" 
+                    current_status=current_status 
+                    current_username=current_username 
+                / %}
+            {% else %}
+                {% component "div_tag" css_class="schedule-grid" %}
+                    {% for day, shows in schedule.items %}
+                        {% component "div_tag" css_class="day-column" %}
+                            {% component "div_tag" css_class="day-header" %}{% get_day_name day %}{% endcomponent %}
+                            {% if shows %}
+                                {% for show in shows %}
+                                    {% component "schedule_show_card" show=show / %}
+                                {% endfor %}
+                            {% else %}
+                                {% component "para_tag" css_class="no-shows-text" %}{% get_string 'msg_no_shows_scheduled' %}{% endcomponent %}
+                            {% endif %}
+                        {% endcomponent %}
+                    {% endfor %}
+                {% endcomponent %}
+            {% endif %}
+        {% endcomponent %}
+
+        {% component "settings_modal" 
+            modal_id="settingsModal" 
+            is_watching=is_watching 
+            is_plan_to_watch=is_plan_to_watch 
+            current_year=current_year 
+            is_winter=is_winter 
+            is_spring=is_spring 
+            is_summer=is_summer 
+            is_fall=is_fall 
+        / %}
+    {% endcomponent %}
+{% endcomponent %}

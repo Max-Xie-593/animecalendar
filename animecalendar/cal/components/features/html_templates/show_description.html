@@ -1,0 +1,9 @@
+{% component "div_tag" css_class="show-description description-clamped" id=unique_id %}
+    {{ description }}
+{% endcomponent %}
+
+{% if description|length > 100 %}
+    {% component "button_tag" css_class="read-more-btn" onclick="toggleDescription('"|add:unique_id|add:"', this)" %}
+        {% get_string 'btn_read_more' %}
+    {% endcomponent %}
+{% endif %}

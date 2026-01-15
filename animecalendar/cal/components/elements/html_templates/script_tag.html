@@ -1,0 +1,5 @@
+<script {% for key, value in attrs.items %}{{ key }}="{{ value }}" {% endfor %}>
+    {% slot "default" %}
+    {{ content|default:""|safe }}
+    {% endslot %}
+</script>

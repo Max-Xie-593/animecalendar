@@ -1,0 +1,21 @@
+{% component "div_tag" css_class="show-card {{ show.color_class }}" %}
+    {% component "div_tag" css_class="show-rating-badge {{ show.color_class }}" %}
+        {% if show.rating %}
+            {{ show.rating|floatformat:2 }}
+        {% else %}
+            {% get_string 'value_tbd' %}
+        {% endif %}
+    {% endcomponent %}
+    {% component "div_tag" css_class="show-time" %}
+        {{ show.time }}
+    {% endcomponent %}
+    {% component "div_tag" css_class="show-genre" %}
+        {{ show.genre }}
+    {% endcomponent %}
+    {% component "div_tag" css_class="show-title" %}
+        {% component "a_tag" href=show.mal_url target="_blank" css_class="show-title-link" %}
+            {{ show.title }}
+        {% endcomponent %}
+    {% endcomponent %}
+    {% component "show_description" description=show.description / %}
+{% endcomponent %}

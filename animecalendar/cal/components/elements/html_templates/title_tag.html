@@ -1,0 +1,5 @@
+<title>
+    {% slot "default" %}
+    {{ content|default:""|safe }}
+    {% endslot %}
+</title>

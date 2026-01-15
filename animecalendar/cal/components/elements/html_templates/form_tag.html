@@ -1,0 +1,4 @@
+<form action="{{ action }}" method="{{ method }}" class="{{ css_class }}"{% if id %} id="{{ id }}"{% endif %}{% if style %} style="{{ style }}"{% endif %}{% for key, value in attrs.items %} {{ key }}="{{ value }}"{% endfor %}>
+    {% slot "default" %}
+    {% endslot %}
+</form>

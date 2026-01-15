@@ -1,0 +1,23 @@
+{% if is_horizontal %}
+    {% component "a_tag" href="{{ show.mal_url }}" target="_blank"
+        css_class="horizontal-event {% if show.image_url %}has-image{% endif %} {{ show.color_class }}"
+        style="--left: {{ show.h_left }}px; --width: {{ show.h_width }}px; --col: {{ show.col }};" %}
+        {% component "calendar_tooltip" show=show / %}
+        {% if show.image_url %}
+            {% component "img_tag" src="{{ show.image_url }}" alt="{{ show.title }}" css_class="event-image {{ show.color_class }}" / %}
+        {% else %}
+            {% component "calendar_event_content" show=show / %}
+        {% endif %}
+    {% endcomponent %}
+{% else %}
+    {% component "a_tag" href="{{ show.mal_url }}" target="_blank"
+        css_class="calendar-event {% if show.image_url %}has-image{% endif %} {{ show.color_class }}"
+        style="--top: {{ show.top_pos }}px; --height: {{ show.height_px }}px; --col: {{ show.col }};" %}
+        {% component "calendar_tooltip" show=show / %}
+        {% if show.image_url %}
+            {% component "img_tag" src="{{ show.image_url }}" alt="{{ show.title }}" css_class="event-image {{ show.color_class }}" / %}
+        {% else %}
+            {% component "calendar_event_content" show=show / %}
+        {% endif %}
+    {% endcomponent %}
+{% endif %}

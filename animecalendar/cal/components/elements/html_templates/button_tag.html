@@ -1,0 +1,5 @@
+<button type="{{ type }}" class="{{ css_class }}" {% if style %} style="{{ style }}" {% endif %}{% if onclick %} onclick="{{ onclick }}"{% endif %}>
+    {% slot "default" %}
+    {{ content|default:"" }}
+    {% endslot %}
+</button>

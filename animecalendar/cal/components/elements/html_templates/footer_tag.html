@@ -1,0 +1,5 @@
+<footer class="{{ css_class }}" {% if style %} style="{{ style }}" {% endif %}>
+    {% slot "default" %}
+    {{ content|default:"" }}
+    {% endslot %}
+</footer>

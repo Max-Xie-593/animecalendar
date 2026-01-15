@@ -1,0 +1,75 @@
+﻿{% load static %}
+{% load cal_extras %}
+{% load sass_tags %}
+{% load component_tags %}
+<!DOCTYPE html>
+{% component "html_tag" lang="en" %}
+
+    {% component "head_tag" %}
+        {% component "meta_tag" attrs={'charset': 'UTF-8', 'name': 'viewport','content':'width=device-width,initial-scale=1.0'} / %}
+        {% component "title_tag" %}{% get_string 'title_horizontal_calendar' %}{% endcomponent %}
+        {% component "link_tag" attrs={'rel': 'stylesheet', 'href': "{% sass_src 'cal/scss/style.scss' %}", 'type': 'text/css'} / %}
+        {% component "link_tag" attrs={'rel': 'icon', 'type': 'image/png', 'href': "{% static 'cal/images/favicon.png' %}"} / %}
+        {% component "script_tag" attrs={'src': 'https://cdnjs.cloudflare.com/ajax/libs/html-to-image/1.11.11/html-to-image.min.js'} / %}
+    {% endcomponent %}
+
+    {% component "body_tag" css_class="season-{{ current_season|default:'winter' }}" %}
+        {% component "div_tag" css_class="container" %}
+            {% component "messages_display" message_list=messages / %}
+            {% get_string 'title_nav_horizontal_calendar' as default_title %}
+            {% component "header_nav" 
+                schedule_title=calendar_title|default:default_title 
+                user_is_authenticated=user_is_authenticated 
+                current_username=current_username 
+                is_seasonal=is_seasonal 
+                current_view_name="horizontal_calendar" 
+            / %}
+
+            {% if no_shows %}
+                {% component "no_shows_message" 
+                    current_status=current_status 
+                    current_username=current_username 
+                / %}
+            {% else %}
+                {% component "div_tag" css_class="horizontal-calendar-container" %}
+                    {% component "div_tag" css_class="horizontal-calendar-header" %}
+                        {% component "div_tag" css_class="horizontal-day-label-header" / %}
+                        {% component "div_tag" css_class="horizontal-time-grid" %}
+                            {% for tick in hours %}
+                            {% component "div_tag" css_class="horizontal-time-marker" style="--time-slot: {{ forloop.counter0 }};" %}{{ tick }}{% endcomponent %}
+                            {% endfor %}
+                        {% endcomponent %}
+                    {% endcomponent %}
+
+                    {% component "div_tag" css_class="horizontal-calendar-body" %}
+                        {% for day in days %}
+                        {% component "div_tag" css_class="horizontal-day-row" style="--day-rows: {{ max_cols|get_item:day|default:1 }};" %}
+                            {% component "div_tag" css_class="horizontal-day-label" %}{% get_day_name day %}{% endcomponent %}
+                            {% component "div_tag" css_class="horizontal-time-track" %}
+                                {% for hour in hours %}
+                                    {% component "div_tag" css_class="horizontal-half-hour-cell" / %}
+                                    {% component "div_tag" css_class="horizontal-half-hour-cell" / %}
+                                {% endfor %}
+                                {% for show in schedule|get_item:day %}
+                                    {% component "calendar_event" show=show is_horizontal=True / %}
+                                {% endfor %}
+                            {% endcomponent %}
+                        {% endcomponent %}
+                        {% endfor %}
+                    {% endcomponent %}
+                {% endcomponent %}
+            {% endif %}
+        {% endcomponent %}
+
+        {% component "settings_modal" 
+            modal_id="settingsModal" 
+            is_watching=is_watching 
+            is_plan_to_watch=is_plan_to_watch 
+            current_year=current_year 
+            is_winter=is_winter 
+            is_spring=is_spring 
+            is_summer=is_summer 
+            is_fall=is_fall 
+        / %}
+    {% endcomponent %}
+{% endcomponent %}

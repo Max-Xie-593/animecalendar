@@ -1,0 +1,8 @@
+{% component "div_tag" css_class="custom-tooltip" %}
+    {% component "span_tag" css_class="tooltip-title" %}{{ show.title|default:"" }}{% endcomponent %}
+    {% component "span_tag" css_class="tooltip-time" %}{{ show.time|default:"" }} - {{ show.end_time|default:"" }}{% endcomponent %}
+    {% component "span_tag" css_class="tooltip-rating "|add:show.color_class %}
+        {% get_string 'label_rating' %}
+        {% if show.rating %}{{ show.rating }}{% else %}{% get_string 'value_tbd' %}{% endif %}
+    {% endcomponent %}
+{% endcomponent %}

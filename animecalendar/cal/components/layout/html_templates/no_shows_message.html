@@ -1,0 +1,13 @@
+{% load component_tags %}
+
+{% component "div_tag" css_class="no-shows-message" %}
+    {% component "h2_tag" %}{% get_string 'msg_list_empty_title' %}{% endcomponent %}
+    {% component "para_tag" %}{% get_string 'msg_list_empty_body_1' %}{{ current_status|default:"anime" }}{% get_string 'msg_list_empty_body_2' %}{% endcomponent %}
+    {% component "para_tag" %}
+        {% get_string 'msg_list_empty_body_3' %}
+        {% component "a_tag" href="https://myanimelist.net/animelist/"|add:current_username target="_blank" css_class="mal-link" %}
+            {% get_string 'link_mal' %}
+        {% endcomponent %} 
+        {% get_string 'msg_list_empty_body_4' %}
+    {% endcomponent %}
+{% endcomponent %}

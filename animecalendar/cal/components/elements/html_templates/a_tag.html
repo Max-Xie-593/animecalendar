@@ -1,0 +1,5 @@
+<a href="{{ href }}" class="{{ css_class }}" target="{{ target }}" {% if style %} style="{{ style }}" {% endif %}>
+    {% slot "default" %}
+    {{ content|default:"" }}
+    {% endslot %}
+</a>

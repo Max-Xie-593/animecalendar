@@ -1,0 +1,50 @@
+{% component "div_tag" css_class="modal-overlay" id=modal_id %}
+    {% component "div_tag" css_class="modal-content" %}
+        {% component "div_tag" css_class="modal-header" %}
+            {% component "h2_tag" %}{% slot "title" %}{% get_string 'settings_title' %}{% endslot %}{% endcomponent %}
+        {% endcomponent %}
+        {% component "form_tag" method="GET" action="" %}
+            <!-- Preserve existing params -->
+            {% if request.GET.view %}
+                {% component "input_tag" type="hidden" name="view" value="{{ request.GET.view }}" / %}
+            {% endif %}
+
+            {% component "div_tag" css_class="modal-body" %}
+                {% if is_watching or is_plan_to_watch %}
+                    <!-- User View Options -->
+                    {% component "user_view_options" 
+                    is_watching=is_watching 
+                    is_plan_to_watch=is_plan_to_watch 
+                    / %}
+                {% else %}
+                <!-- Seasonal View Options -->
+                    {% component "seasonal_view_options" 
+                        current_year=current_year 
+                        is_winter=is_winter 
+                        is_spring=is_spring 
+                        is_summer=is_summer 
+                        is_fall=is_fall 
+                    / %}
+                {% endif %}
+            {% endcomponent %}
+            {% component "div_tag" css_class="modal-footer" %}
+                {% component "button_tag" type="button" css_class="btn btn-secondary" onclick="closeSettingsModal()" %}{% get_string 'settings_btn_cancel' %}{% endcomponent %}
+                {% component "button_tag" type="submit" css_class="btn btn-primary" %}{% get_string 'settings_btn_apply' %}{% endcomponent %}
+            {% endcomponent %}
+        {% endcomponent %}
+    {% endcomponent %}
+{% endcomponent %}
+
+{% component "script_tag" %}
+    function open{{ modal_id|capfirst }}() {
+        openModal('{{ modal_id }}');
+    }
+
+    function close{{ modal_id|capfirst }}() {
+        closeModal('{{ modal_id }}');
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+        initModal('{{ modal_id }}');
+    });
+{% endcomponent %}
