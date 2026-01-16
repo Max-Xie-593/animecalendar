@@ -4,10 +4,6 @@ verify_ssl = true
 name = "pypi"
 
 [packages]
-requests = "*"
-tzdata = "*"
-vtracer = "*"
-django-components = "*"
 
 [dev-packages]
 
