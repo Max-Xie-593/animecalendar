@@ -1,9 +1,9 @@
 #!/bin/bash
 
 # This script runs during the Vercel build phase.
-# Ensure 'Build Command' in Vercel Dashboard is set to: bash vercel-build.sh
+# Ensure 'Build Command' in Vercel Dashboard is set to: bash build.sh
 
-echo "Starting vercel-build.sh..."
+echo "Starting build.sh..."
 
 # Set BUILD_MODE for Django settings
 export BUILD_MODE=True
