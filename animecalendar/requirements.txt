@@ -12,3 +12,7 @@ typing-extensions==4.15.0; python_version >= '3.9'
 tzdata==2025.3; python_version >= '2'
 urllib3==2.6.2; python_version >= '3.9'
 vtracer==0.6.11; python_version >= '3.7'
+whitenoise==6.8.2
+gunicorn==23.0.0
+django-sass-processor==1.4.1
+libsass==0.23.0

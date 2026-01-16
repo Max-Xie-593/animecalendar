@@ -1,7 +1,8 @@
 {
+    "version": 2,
     "builds": [
         {
-            "src": "animecalendar/wsgi.py",
+            "src": "mysite/wsgi.py",
             "use": "@vercel/python",
             "config": {
                 "maxLambdaSize": "15mb",
@@ -12,11 +13,11 @@
     "routes": [
         {
             "src": "/static/(.*)",
-            "dest": "/staticfiles/$1"
+            "dest": "/static/$1"
         },
         {
             "src": "/(.*)",
-            "dest": "animecalendar/wsgi.py"
+            "dest": "mysite/wsgi.py"
         }
     ]
 }
