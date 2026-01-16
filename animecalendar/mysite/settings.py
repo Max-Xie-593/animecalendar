@@ -42,6 +42,9 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'cal.templatetags.cal_extras',
+    'sass_processor',
+    'whitenoise.runserver_nostatic',
 ]
 
 MIDDLEWARE = [
