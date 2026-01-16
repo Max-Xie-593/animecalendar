@@ -275,7 +275,7 @@ class MalService:
             str: The Client ID string.
         """
         # Prefer env var, fallback to a placeholder or empty string
-        return os.environ.get('MAL_CLIENT_ID', 'aa4ce855ded97e7206d5064f15e5deb2')
+        return os.environ.get('MAL_CLIENT_ID', '')
 
     @staticmethod
     def get_client_secret():
@@ -285,7 +285,7 @@ class MalService:
         Returns:
             str: The Client Secret string.
         """
-        return os.environ.get('MAL_CLIENT_SECRET', '7f43df683f95c20954abfea0843f4b1980f2e84405aa2dccfce222631851f3ff')
+        return os.environ.get('MAL_CLIENT_SECRET', '')
 
     @staticmethod
     def convert_jst_to_local(day_str, time_str):
