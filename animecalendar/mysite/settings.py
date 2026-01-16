@@ -168,3 +168,5 @@ SESSION_COOKIE_SAMESITE = 'Lax'
 SESSION_COOKIE_SECURE = False # strictly False for HTTP
 SESSION_EXPIRE_AT_BROWSER_CLOSE = False
 SESSION_COOKIE_AGE = 3600 # 1 hour
+
+SESSION_ENGINE = 'django.contrib.sessions.backends.signed_cookies'
