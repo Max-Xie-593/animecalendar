@@ -155,7 +155,8 @@ STATICFILES_DIRS = [
 # Ensure sass-processor knows where to find files and where to put them
 SASS_PROCESSOR_ROOT = os.path.join(BASE_DIR, 'static')
 SASS_PRECISION = 8
-SASS_PROCESSOR_ENABLED = True
+# Only enable sass processor during build mode or locally
+SASS_PROCESSOR_ENABLED = os.environ.get('BUILD_MODE') == 'True' or DEBUG
 
 STORAGES = {
     "staticfiles": {
@@ -179,3 +180,10 @@ SESSION_EXPIRE_AT_BROWSER_CLOSE = False
 SESSION_COOKIE_AGE = 3600 # 1 hour
 
 SESSION_ENGINE = 'django.contrib.sessions.backends.signed_cookies'
+
+# Debugging paths on Vercel
+if not os.path.exists(STATIC_ROOT):
+    print(f"CRITICAL: STATIC_ROOT does not exist at {STATIC_ROOT}")
+else:
+    print(f"STATIC_ROOT exists at {STATIC_ROOT}")
+    print(f"Contents of STATIC_ROOT: {os.listdir(STATIC_ROOT)}")
