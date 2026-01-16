@@ -35,7 +35,6 @@ CSRF_TRUSTED_ORIGINS = ['https://*.vercel.app']
 
 INSTALLED_APPS = [
     'django_components',
-    'django_sass',
     'cal.apps.CalConfig',
     'django.contrib.admin',
     'django.contrib.auth',

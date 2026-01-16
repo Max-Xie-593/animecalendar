@@ -1,19 +1,10 @@
--i https://pypi.org/simple
-asgiref==3.11.0; python_version >= '3.9'
-certifi==2025.11.12; python_version >= '3.7'
-charset-normalizer==3.4.4; python_version >= '3.7'
 django>=5.1,<6.0
-django-components==0.143.2; python_version >= '3.8' and python_version < '4.0'
-djc-core-html-parser==1.0.3; python_version >= '3.8' and python_version < '4.0'
-idna==3.11; python_version >= '3.8'
-requests==2.32.5; python_version >= '3.9'
-sqlparse==0.5.5; python_version >= '3.8'
-typing-extensions==4.15.0; python_version >= '3.9'
-tzdata==2025.3; python_version >= '2'
-urllib3==2.6.2; python_version >= '3.9'
-vtracer==0.6.11; python_version >= '3.7'
+django-components==0.143.2
+djc-core-html-parser==1.0.3
+requests==2.32.5
 whitenoise==6.8.2
 gunicorn==23.0.0
 django-sass-processor==1.4.1
-django-sass==1.1.0
 libsass==0.23.0
+vtracer==0.6.11
+tzdata==2025.3
