@@ -102,9 +102,7 @@ WSGI_APPLICATION = 'mysite.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/5.2/ref/settings/#databases
 
-print(f"DEBUG: BUILD_MODE env is '{os.environ.get('BUILD_MODE')}'")
 if os.environ.get('BUILD_MODE') == 'True':
-    print("Using dummy database for build mode")
     DATABASES = {
         'default': {
             'ENGINE': 'django.db.backends.dummy',
@@ -117,7 +115,6 @@ else:
             'NAME': BASE_DIR / 'db.sqlite3',
         }
     }
-print(f"Final DATABASE engine: {DATABASES['default']['ENGINE']}")
 
 
 # Password validation

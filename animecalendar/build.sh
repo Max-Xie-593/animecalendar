@@ -16,7 +16,7 @@ echo "Checking Django version..."
 python3 -m django --version
 
 echo "Compiling SCSS..."
-python3 manage.py compilesass
+python3 manage.py compilescss
 
 echo "Running collectstatic..."
 mkdir -p staticfiles
