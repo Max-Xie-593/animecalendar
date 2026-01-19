@@ -28,6 +28,14 @@ python3 manage.py collectstatic --noinput
 echo "Verifying staticfiles content:"
 ls -R staticfiles | grep style || echo "No style files found in staticfiles"
 
+# Copy collected static files to the Vercel output directory (public)
+# This allows Vercel's Edge network to serve them directly
+mkdir -p public/static
+cp -r staticfiles/* public/static/
+
+echo "Final check of public/static structure:"
+ls -F public/static/
+
 # Create a dummy public folder to satisfy Vercel's default output expectation for custom builds
 mkdir -p public
 echo "<html><body>AnimeCalendar Build Success</body></html>" > public/index.html
