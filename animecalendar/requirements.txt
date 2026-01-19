@@ -8,3 +8,4 @@ django-sass-processor==1.4.1
 libsass==0.23.0
 vtracer==0.6.11
 tzdata==2025.3
+django-compressor==4.5
