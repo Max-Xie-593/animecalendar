@@ -16,7 +16,7 @@ echo "Checking Django version..."
 python3 -m django --version
 
 echo "Compiling SCSS..."
-python3 manage.py compilescss
+python3 manage.py compilescss --force
 
 echo "Running collectstatic..."
 mkdir -p staticfiles
@@ -24,5 +24,9 @@ python3 manage.py collectstatic --noinput
 
 echo "Verifying staticfiles content:"
 ls -R staticfiles | grep style || echo "No style files found in staticfiles"
+
+# Create a dummy public folder to satisfy Vercel's default output expectation for custom builds
+mkdir -p public
+echo "<html><body>AnimeCalendar Build Success</body></html>" > public/index.html
 
 echo "Build script finished."
