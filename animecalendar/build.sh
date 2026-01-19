@@ -2,20 +2,23 @@
 
 # Exit on error
 set -e
+set -x
 
 echo "Starting build.sh..."
 
 # Set BUILD_MODE for Django settings
 export BUILD_MODE=True
 
-# Explicitly install requirements to ensure manage.py works
+# Explicitly install requirements
 python3 -m pip install -r requirements.txt
+
+echo "Checking Django version..."
+python3 -m django --version
 
 echo "Compiling SCSS..."
 python3 manage.py compilesass
 
 echo "Running collectstatic..."
-# Ensure the folder exists
 mkdir -p staticfiles
 python3 manage.py collectstatic --noinput
 
