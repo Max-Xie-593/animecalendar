@@ -7,6 +7,7 @@ import base64
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
+from django.utils import timezone as django_timezone
 from typing import Text, Dict
 from django.conf import settings
 
@@ -275,7 +276,7 @@ class MalService:
             str: The Client ID string.
         """
         # Prefer env var, fallback to a placeholder or empty string
-        return os.environ.get('MAL_CLIENT_ID', '')
+        return os.environ.get('MAL_CLIENT_ID', 'aa4ce855ded97e7206d5064f15e5deb2')
 
     @staticmethod
     def get_client_secret():
@@ -285,7 +286,7 @@ class MalService:
         Returns:
             str: The Client Secret string.
         """
-        return os.environ.get('MAL_CLIENT_SECRET', '')
+        return os.environ.get('MAL_CLIENT_SECRET', '7f43df683f95c20954abfea0843f4b1980f2e84405aa2dccfce222631851f3ff')
 
     @staticmethod
     def convert_jst_to_local(day_str, time_str):
@@ -317,8 +318,8 @@ class MalService:
             jst = timezone(timedelta(hours=9))
             dt_jst = target_date.replace(hour=h, minute=m).replace(tzinfo=jst)
             
-            # Convert to Local System Time
-            dt_local = dt_jst.astimezone(None)
+            # Convert to configured Django Timezone (e.g. America/Chicago)
+            dt_local = dt_jst.astimezone(django_timezone.get_current_timezone())
             
             return dt_local.strftime('%A'), dt_local.strftime('%H:%M')
         except Exception as e:
@@ -392,22 +393,18 @@ class MalService:
             score = anime.get('mean') # Keep as None if not available
             
             color_class = ''
-            if status == 'not_yet_aired':
-                color_class = 'rating-blue'
-            elif status in ['currently_airing', 'finished_airing']:
-                # The user wrote: "if rating is below 6.0 exclusive -> red"
-                # "if rating is between 6.0 inclusive and 8.0 exclusive -> yellow"
-                # "if the rating is above 8.0 inclusive -> green"
-                
-                # For coloring logic, if None, we'll treat as 0 -> red.
-                effective_score = score if score is not None else 0.0
-                
-                if effective_score < 6.0:
+            
+            # Priority 1: Rating-based coloring
+            if score is not None:
+                if score < 6.0:
                     color_class = 'rating-red'
-                elif 6.0 <= effective_score < 8.0:
+                elif 6.0 <= score < 8.0:
                     color_class = 'rating-yellow'
-                elif effective_score >= 8.0:
+                else:
                     color_class = 'rating-green'
+            # Priority 2: Status-based fallback
+            elif status == 'not_yet_aired':
+                color_class = 'rating-blue'
 
             show = {
                 'title': anime.get('title'),

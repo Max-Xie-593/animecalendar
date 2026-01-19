@@ -259,8 +259,9 @@ $ratings: (
 
     // 1. Badge
     .show-rating-badge.rating-#{$name} {
-        color: $color;
-        border: 1px solid rgba($color, 0.3);
+        background-color: $color;
+        color: if($name == 'yellow' or $name == 'green', #121212, #ffffff);
+        border: 1px solid rgba($color, 0.5);
     }
 
     // 2. Show Card Left Border
@@ -282,8 +283,9 @@ $ratings: (
 
     // 5. Tooltip Rating
     .tooltip-rating.rating-#{$name} {
-        color: $color;
-        border: 1px solid rgba($color, 0.3);
+        background-color: $color;
+        color: if($name == 'yellow' or $name == 'green', #121212, #ffffff);
+        border: 1px solid rgba($color, 0.5);
     }
 }
 
