@@ -260,7 +260,15 @@ $ratings: (
     // 1. Badge
     .show-rating-badge.rating-#{$name} {
         background-color: $color;
-        color: if($name == 'yellow' or $name == 'green', #121212, #ffffff);
+
+        @if $name ==yellow or $name ==green {
+            color: #121212;
+        }
+
+        @else {
+            color: #ffffff;
+        }
+
         border: 1px solid rgba($color, 0.5);
     }
 
@@ -284,7 +292,15 @@ $ratings: (
     // 5. Tooltip Rating
     .tooltip-rating.rating-#{$name} {
         background-color: $color;
-        color: if($name == 'yellow' or $name == 'green', #121212, #ffffff);
+
+        @if $name ==yellow or $name ==green {
+            color: #121212;
+        }
+
+        @else {
+            color: #ffffff;
+        }
+
         border: 1px solid rgba($color, 0.5);
     }
 }

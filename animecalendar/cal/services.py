@@ -276,7 +276,7 @@ class MalService:
             str: The Client ID string.
         """
         # Prefer env var, fallback to a placeholder or empty string
-        return os.environ.get('MAL_CLIENT_ID', 'aa4ce855ded97e7206d5064f15e5deb2')
+        return os.environ.get('MAL_CLIENT_ID', '')
 
     @staticmethod
     def get_client_secret():
@@ -286,7 +286,7 @@ class MalService:
         Returns:
             str: The Client Secret string.
         """
-        return os.environ.get('MAL_CLIENT_SECRET', '7f43df683f95c20954abfea0843f4b1980f2e84405aa2dccfce222631851f3ff')
+        return os.environ.get('MAL_CLIENT_SECRET', '')
 
     @staticmethod
     def convert_jst_to_local(day_str, time_str):
@@ -390,21 +390,29 @@ class MalService:
 
             # Status & Rating Logic
             status = anime.get('status', '') # e.g. currently_airing, finished_airing, not_yet_aired
-            score = anime.get('mean') # Keep as None if not available
+            score_raw = anime.get('mean')
+            try:
+                score = float(score_raw) if score_raw is not None else None
+            except (ValueError, TypeError):
+                score = None
             
             color_class = ''
             
             # Priority 1: Rating-based coloring
             if score is not None:
-                if score < 6.0:
-                    color_class = 'rating-red'
-                elif 6.0 <= score < 8.0:
+                if score >= 8.0:
+                    color_class = 'rating-green'
+                elif score >= 6.0:
                     color_class = 'rating-yellow'
                 else:
-                    color_class = 'rating-green'
+                    color_class = 'rating-red'
             # Priority 2: Status-based fallback
             elif status == 'not_yet_aired':
                 color_class = 'rating-blue'
+
+            # Diagnostic logging for Vercel logs
+            if score is not None or status == 'not_yet_aired':
+                logger.debug(f"Color Mapping: {anime.get('title')} | Score: {score} | Status: {status} | Class: {color_class}")
 
             show = {
                 'title': anime.get('title'),

@@ -35,6 +35,11 @@ cp -r staticfiles/* public/static/
 
 echo "Final check of public/static structure:"
 ls -F public/static/
+ls -R public/static/ | grep style || echo "No style files found in public/static"
+echo "Verifying CSS contains all rating colors:"
+for color in yellow green red blue; do
+    grep "rating-$color" public/static/cal/scss/style.css || echo "rating-$color NOT FOUND in CSS"
+done
 
 # Create a dummy public folder to satisfy Vercel's default output expectation for custom builds
 mkdir -p public
