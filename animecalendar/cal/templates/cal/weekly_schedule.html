@@ -7,10 +7,8 @@
     {% component "head_tag" %}
         {% component "meta_tag" attrs="{'charset': 'UTF-8', 'name': 'viewport','content':'width=device-width,initial-scale=1.0'}" / %}
         {% component "title_tag" %}{% get_string 'title_weekly_schedule' %}{% endcomponent %}
-        {% sass_src 'cal/scss/style.scss' as sass_url %}
-        {% component "link_tag" attrs={'rel': 'stylesheet', 'href': sass_url, 'type': 'text/css'} / %}
-        {% static 'cal/images/favicon.png' as favicon_url %}
-        {% component "link_tag" attrs={'rel': 'icon', 'type': 'image/png', 'href': favicon_url} / %}
+        <link rel="stylesheet" href="{% sass_src 'cal/scss/style.scss' %}" type="text/css">
+        <link rel="icon" type="image/png" href="{% static 'cal/images/favicon.png' %}">
         {% component "link_tag" attrs={'href': 'https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap','rel': 'stylesheet'} / %}
         {% component "script_tag" attrs={'src': 'https://cdnjs.cloudflare.com/ajax/libs/html-to-image/1.11.11/html-to-image.min.js'} / %}
     {% endcomponent %}
