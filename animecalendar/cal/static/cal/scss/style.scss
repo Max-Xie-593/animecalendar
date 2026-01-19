@@ -249,10 +249,10 @@ h1 {
 
 // Rating Colors Map
 $ratings: (
-    blue: #2196F3,
-    red: #F44336,
-    yellow: #FFC107,
-    green: #4CAF50
+    "blue": #2196F3,
+    "red": #F44336,
+    "yellow": #FFC107,
+    "green": #4CAF50
 );
 
 @each $name, $color in $ratings {
@@ -261,7 +261,7 @@ $ratings: (
     .show-rating-badge.rating-#{$name} {
         background-color: $color;
 
-        @if $name ==yellow or $name ==green {
+        @if $name =="yellow" or $name =="green" {
             color: #121212;
         }
 
@@ -293,7 +293,7 @@ $ratings: (
     .tooltip-rating.rating-#{$name} {
         background-color: $color;
 
-        @if $name ==yellow or $name ==green {
+        @if $name =="yellow" or $name =="green" {
             color: #121212;
         }
 
@@ -303,6 +303,17 @@ $ratings: (
 
         border: 1px solid rgba($color, 0.5);
     }
+}
+
+// Fallback manual definitions to ensure compilation success for yellow
+.show-rating-badge.rating-yellow {
+    background-color: #FFC107 !important;
+    color: #121212 !important;
+    border: 1px solid rgba(255, 193, 7, 0.5) !important;
+}
+
+.show-card.rating-yellow {
+    border-left-color: #FFC107 !important;
 }
 
 

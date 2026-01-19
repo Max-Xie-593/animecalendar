@@ -410,9 +410,8 @@ class MalService:
             elif status == 'not_yet_aired':
                 color_class = 'rating-blue'
 
-            # Diagnostic logging for Vercel logs
-            if score is not None or status == 'not_yet_aired':
-                logger.debug(f"Color Mapping: {anime.get('title')} | Score: {score} | Status: {status} | Class: {color_class}")
+            # Diagnostic logging for Vercel logs - Using INFO level to ensure visibility
+            logger.info(f"RATING_DEBUG: {anime.get('title')} | Score: {score} | Class: {color_class}")
 
             show = {
                 'title': anime.get('title'),

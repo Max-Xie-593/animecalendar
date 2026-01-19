@@ -38,8 +38,12 @@ ls -F public/static/
 ls -R public/static/ | grep style || echo "No style files found in public/static"
 echo "Verifying CSS contains all rating colors:"
 for color in yellow green red blue; do
-    grep "rating-$color" public/static/cal/scss/style.css || echo "rating-$color NOT FOUND in CSS"
+    printf "Checking $color... "
+    grep -q "rating-$color" public/static/cal/scss/style.css && echo "FOUND" || echo "NOT FOUND"
 done
+
+echo "Checking specifically for yellow definitions:"
+grep -o ".show-rating-badge.rating-yellow" public/static/cal/scss/style.css || echo "Selector not found"
 
 # Create a dummy public folder to satisfy Vercel's default output expectation for custom builds
 mkdir -p public
