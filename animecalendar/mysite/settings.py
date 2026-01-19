@@ -42,7 +42,6 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'cal.templatetags.cal_extras',
     'sass_processor',
     'whitenoise.runserver_nostatic',
 ]
@@ -146,14 +145,14 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/5.2/howto/static-files/
 
 STATIC_URL = 'static/'
-STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
+STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 STATICFILES_DIRS = [
-    os.path.join(BASE_DIR, 'static'),
+    BASE_DIR / 'static',
 ]
 
 # Ensure sass-processor knows where to find files and where to put them
-SASS_PROCESSOR_ROOT = os.path.join(BASE_DIR, 'static')
+SASS_PROCESSOR_ROOT = BASE_DIR / 'static'
 SASS_PRECISION = 8
 # Only enable sass processor during build mode or locally
 SASS_PROCESSOR_ENABLED = os.environ.get('BUILD_MODE') == 'True' or DEBUG
