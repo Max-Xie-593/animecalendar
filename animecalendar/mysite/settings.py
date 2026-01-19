@@ -155,12 +155,12 @@ STATIC_URL = 'static/'
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 STATICFILES_DIRS = [
-    BASE_DIR / 'static',
     BASE_DIR / 'cal' / 'static',
 ]
 
 # Ensure sass-processor knows where to find files and where to put them
-SASS_PROCESSOR_ROOT = BASE_DIR / 'static'
+# SASS processor settings - handled in-place within app static dirs
+# SASS_PROCESSOR_ROOT = BASE_DIR / 'static'
 SASS_PRECISION = 8
 # Only enable sass processor during build mode or locally
 SASS_PROCESSOR_ENABLED = os.environ.get('BUILD_MODE') == 'True' or DEBUG

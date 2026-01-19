@@ -15,6 +15,9 @@ python3 -m pip install -r requirements.txt
 echo "Checking Django version..."
 python3 -m django --version
 
+echo "Finding SCSS files..."
+find . -name "*.scss" -not -path "*/node_modules/*" -not -path "*/.venv/*"
+
 echo "Compiling SCSS..."
 python3 manage.py compilescss --force
 
