@@ -10,7 +10,8 @@ echo "Starting build.sh..."
 export BUILD_MODE=True
 
 # Explicitly install requirements
-python3 -m pip install -r requirements.txt
+# Explicitly install requirements with system package break flag for Vercel
+python3 -m pip install -r requirements.txt --break-system-packages
 
 echo "Checking Django version..."
 python3 -m django --version
